@@ -91,7 +91,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        val addTwo:(Int) ->Int ={ X-> x+2}
+
 
 
 
