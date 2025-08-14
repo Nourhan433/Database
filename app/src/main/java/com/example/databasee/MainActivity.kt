@@ -39,6 +39,64 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        binding.btnAddSubtask.setOnClickListener {
+            val subtaskTitle=binding.etSubtaskTitle.text.toString()
+            if(subtaskTitle.isNotEmpty()){
+                lifecycleScope.launch {
+                    val tasks =taskDao.getAllTasks().collectLatest {
+                        list -> val lastTask = list.last()
+                        taskDao.insertSubTask(SubTask(taskId = lastTask.id, title = subtaskTitle))
+                    }
+                }
+            }
+        }
+        lifecycleScope.launch {
+            taskDao.getTasksWithSubTasks().collectLatest {
+                taskWithSubs -> binding.tvTaks.text=taskWithSubs.joinToString("\n"){
+                    taskWithSubs -> val subs=taskWithSubs.subtasks.joinToString { it.title }
+                "${taskWithSubs.task.title} - Subs:[$subs]"
+            }
+            }
+        }
+
+        binding.btnAddTag.setOnClickListener {
+            val tagName=binding.etTag.text.toString()
+            if (tagName.isNotEmpty()){
+                lifecycleScope.launch {
+                    taskDao.insertTag(Tag(name = tagName))
+                }
+            }
+        }
+        binding.btnAssignTag.setOnClickListener {
+            val taskIdText=binding.etTaskId.text.toString()
+            val tagIdText=binding.etTagId.text.toString()
+            if (taskIdText.isNotEmpty()&& tagIdText.isNotEmpty()){
+                val taskId=taskIdText.toInt()
+                val tagId=tagIdText.toInt()
+                lifecycleScope.launch {
+                    taskDao.insertTaskTagCrossRef(TaskTagCrossRef(taskId,tagId))
+                }
+            }
+        }
+
+        //show tasks with tags
+        lifecycleScope.launch {
+            taskDao.getTaskWithTag().collectLatest {
+                list -> binding.tvTaks.text=list.joinToString("\n"){
+                    taskWithTag -> val tags=taskWithTag.tags.joinToString { it.name }
+                "Task ${taskWithTag.task.id}:${taskWithTag.task.title} [Tags: $tags]"
+
+
+            }
+            }
+        }
+
+        val addTwo:(Int) ->Int ={ X-> x+2}
+
+
+
+
+
         // Observe tasks
         lifecycleScope.launch {
             taskDao.getAllTasks().collectLatest { tasks ->

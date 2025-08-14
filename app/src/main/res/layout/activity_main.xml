@@ -31,6 +31,48 @@
         android:text="tasks will appear here"
         android:padding="16dp"/>
 
+    <EditText
+        android:id="@+id/etSubtaskTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Subtask title"/>
+
+    <Button
+        android:id="@+id/btnAddSubtask"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Add SubTask"/>
+
+
+    <EditText
+        android:id="@+id/etTag"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Tag name "/>
+
+    <Button
+        android:id="@+id/btnAddTag"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Agg Taag"/>
+
+    <EditText
+        android:id="@+id/etTaskId"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Task Id to assign tag"/>
+    
+    <EditText
+        android:id="@+id/etTagId"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Tag Id to assign"/>
+    <Button
+        android:id="@+id/btnAssignTag"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Assign tag to task"/>
+
 
 
 

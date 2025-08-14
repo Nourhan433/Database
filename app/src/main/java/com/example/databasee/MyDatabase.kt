@@ -8,7 +8,7 @@ import androidx.room.TypeConverters
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
-@Database(entities = [Task::class], version = 2, exportSchema = true)
+@Database(entities = [Task::class, SubTask::class,Tag::class, TaskTagCrossRef::class], version = 3, exportSchema = true)
 @TypeConverters(Converters::class)
 
 abstract class MyDatabase : RoomDatabase() {
@@ -21,20 +21,15 @@ abstract class MyDatabase : RoomDatabase() {
         @Volatile
         private var INSTANCE: MyDatabase? = null
 
-        val Migration_2_3= object: Migration(1,2){
-            override fun migrate(db: SupportSQLiteDatabase) {
-                db.execSQL("ALTER TABLE tasks ADD COLUMN date INTEGER")
-            }
 
-        }
 
         fun getDatabase(context: Context): MyDatabase {
             return INSTANCE ?: synchronized(this) {
                 val instance = Room.databaseBuilder(
                     context.applicationContext,
                     MyDatabase::class.java,
-                    "task_database"
-                ).addMigrations(Migration_2_3).build()
+                    "Database"
+                ).fallbackToDestructiveMigration().build()
                 INSTANCE = instance
                 instance
             }
